@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lexi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- cliff sits fixed behind everything on this page -->
+<img class="page-cliff"
+     src="site sources/pixel-cliff-transparent.png"
+     alt="" aria-hidden="true" draggable="false">
+
+<main class="home">
+
+  <!-- ── opening viewport ── -->
+  <div class="home-hero">
+
+    <!-- faint cat outline in background -->
+    <svg class="cat-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"
+         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M 1180 -10 C 1250 60, 1320 80, 1370 180"/>
+      <path d="M 820 310 C 870 240, 1010 230, 1110 300 C 1210 370, 1200 500, 1100 545
+               C 1000 590, 870 560, 820 490 C 775 425, 770 370, 820 310 Z"/>
+      <path d="M 1100 545 C 1160 570, 1200 590, 1210 640 C 1220 680, 1180 710, 1130 700"/>
+      <ellipse cx="855" cy="575" rx="72" ry="44"/>
+      <ellipse cx="1010" cy="600" rx="70" ry="42"/>
+      <path d="M 820 310 C 790 270, 760 255, 740 280 C 720 305, 740 340, 775 350"/>
+      <path d="M 760 258 L 738 230 L 768 248"/>
+    </svg>
+
+    <nav class="home-nav site-nav">
+      <a href="about.html">about</a>
+      <a href="art.html">art</a>
+      <a href="contact.html">contact</a>
+      <a href="paintings.html">paintings</a>
+      <a href="projects.html">projects</a>
+      <a href="quotes.html">quotes</a>
+    </nav>
+
+    <div class="profile-card">
+      <div class="card-titlebar">
+        <div class="card-dots"><span></span><span></span><span></span></div>
+        <span class="card-title">lexi@home ~</span>
+      </div>
+      <div class="card-body">
+        <div class="profile-avatar">
+          <!-- replace <span> with <img src="photo.jpg" alt="lexi"> when ready -->
+          <span>✦</span>
+        </div>
+        <div class="profile-info">
+          <p class="line-user"><span class="prompt">lexi@home</span><span class="cursor"></span></p>
+          <p>age: 22</p>
+          <p>tags: nerd, coder</p>
+          <p class="line-status">status: <span class="val">coding</span></p>
+        </div>
+      </div>
+    </div>
+
+    <a class="home-quotes-link" href="quotes.html">quotes</a>
+
+    <nav class="home-nav-bottom site-nav">
+      <a href="about.html">about</a>
+      <a href="art.html">art</a>
+      <a href="contact.html">contact</a>
+      <a href="paintings.html">paintings</a>
+      <a href="projects.html">projects</a>
+      <a href="quotes.html">quotes</a>
+    </nav>
+
+  </div>
+
+  <!-- ── below-fold: meow + buttons ── -->
+  <div class="home-body">
+
+    <div class="meow-row">
+      <div class="meow-input-widget">
+        <input id="meow-input" type="text" placeholder="say something...">
+        <div class="meow-btn-row">
+          <button id="meow-btn">meow</button>
+          <span class="meow-btn-count"><span id="count-meow">0</span> meows</span>
+        </div>
+      </div>
+      <div class="meow-counter-widget">
+        <div class="meow-counts">
+          Today's count&nbsp;:&nbsp;<strong id="count-today">0</strong><br>
+          Total count&nbsp;:&nbsp;<strong id="count-total">0</strong>
+        </div>
+        <div class="meow-adj-buttons">
+          <button id="minus-btn">−1</button>
+          <button id="plus-btn">+1</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="buttons-container">
+      <h3>88×31 buttons</h3>
+      <div class="buttons-grid">
+        <!-- paste 88×31 button links here:
+        <a class="btn-88x31" href="https://example.com" target="_blank">
+          <img src="img/button.gif" alt="example">
+        </a>
+        -->
+      </div>
+    </div>
+
+    <p class="copyright">Copyright meowwww</p>
+
+  </div>
+
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
