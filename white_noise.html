@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>white noise — lexi</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .back {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 10;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: color 0.15s;
+    }
+    .back:hover { color: rgba(255,255,255,0.9); }
+  </style>
+</head>
+<body>
+
+<img class="noise" src="white_noise/White-noise.gif" alt="" aria-hidden="true">
+
+<audio autoplay loop>
+  <source src="white_noise/white_noise.wav" type="audio/wav">
+</audio>
+
+<a class="back" href="index.html">← back</a>
+
+</body>
+</html>
