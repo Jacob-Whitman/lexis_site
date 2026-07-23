@@ -104,7 +104,7 @@ a:hover { text-decoration: underline; }
 }
 
 .win-bar {
-  background: linear-gradient(90deg, var(--bar-a) 0%, var(--bar-b) 100%);
+  background: var(--bar-a);
   padding: 0.35em 0.6em;
   display: flex;
   align-items: center;
@@ -417,7 +417,7 @@ a:hover { text-decoration: underline; }
 }
 
 .header-bar {
-  background: linear-gradient(90deg, var(--bar-a) 0%, var(--bar-b) 100%);
+  background: var(--bar-a);
   padding: 0.45em clamp(18px, 3vw, 48px);
   display: flex;
   align-items: center;
