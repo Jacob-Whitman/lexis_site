@@ -3,38 +3,539 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>teto shrine — lexi</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>★彡 KASANE TETO SHRINE 彡★ lexi's fanpage!!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap');
+
+    body {
+      background-color: #1a0a2e;
+      background-image:
+        radial-gradient(circle at 20% 20%, #2d0f5c 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, #3d1060 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Crect x='0' y='0' width='1' height='1'/%3E%3Crect x='20' y='20' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+      font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+      color: #f0d6ff;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      cursor: url("teto!/cursor/Normal Select (original filename was πâåπâêΘÇÜσ╕╕).ani"), auto;
+    }
+
+    /* ── scrollbar ── */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #1a0a2e; }
+    ::-webkit-scrollbar-thumb { background: #cc44ff; border: 2px solid #1a0a2e; }
+
+    /* ── page wrapper ── */
+    #page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 10px 8px 40px;
+    }
+
+    /* ── title banner ── */
+    .shrine-banner {
+      text-align: center;
+      padding: 18px 10px 10px;
+      border: 3px solid #cc44ff;
+      border-top: 6px solid #ff88ff;
+      background: linear-gradient(180deg, #2d1050 0%, #1a0a2e 100%);
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .shrine-banner::before,
+    .shrine-banner::after {
+      content: '';
+      display: block;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #ff44cc 0px, #ff44cc 8px, transparent 8px, transparent 16px);
+      margin-bottom: 8px;
+    }
+    .shrine-banner::after { margin-top: 8px; margin-bottom: 0; }
+
+    .shrine-banner h1 {
+      font-family: 'Pixelify Sans', 'Comic Sans MS', cursive;
+      font-size: 2.6em;
+      color: #ff88ff;
+      text-shadow:
+        3px 3px 0 #8800cc,
+        -1px -1px 0 #cc44ff,
+        0 0 20px #ff44cc;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+    .shrine-banner .sub {
+      font-size: 0.85em;
+      color: #cc88ff;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+    .shrine-banner .stars-row {
+      font-size: 1.1em;
+      color: #ff88ff;
+      margin: 6px 0 0;
+      letter-spacing: 4px;
+    }
+
+    /* ── blinking text ── */
+    .blink {
+      animation: blinky 1s step-end infinite;
+      color: #ff44cc;
+      font-weight: bold;
+    }
+    @keyframes blinky {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ── marquee bar ── */
+    .teto-marquee {
+      background: #2d0f5c;
+      border-top: 2px solid #cc44ff;
+      border-bottom: 2px solid #cc44ff;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 4px 0;
+      margin-bottom: 12px;
+      font-size: 0.82em;
+      color: #ff88ff;
+    }
+    .teto-marquee-inner {
+      display: inline-block;
+      animation: mq 18s linear infinite;
+    }
+    @keyframes mq {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── layout: two columns ── */
+    .two-col {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .sidebar {
+      width: 190px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ── shrine boxes ── */
+    .shrine-box {
+      border: 2px solid #cc44ff;
+      background: rgba(45, 15, 92, 0.7);
+    }
+    .shrine-box .box-title {
+      background: #3d1060;
+      border-bottom: 2px solid #cc44ff;
+      padding: 3px 8px;
+      font-family: 'Pixelify Sans', cursive;
+      font-size: 0.82em;
+      color: #ff88ff;
+      letter-spacing: 1px;
+    }
+    .shrine-box .box-body {
+      padding: 8px 10px;
+      font-size: 0.82em;
+      line-height: 1.6;
+      color: #e0c0ff;
+    }
+
+    /* ── gif displays ── */
+    .gif-center {
+      text-align: center;
+      padding: 8px 4px;
+    }
+    .gif-center img {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+      margin: 4px auto;
+    }
+    .gif-caption {
+      font-size: 0.7em;
+      color: #cc88ff;
+      font-style: italic;
+      margin-top: 3px;
+    }
+
+    /* ── about section with floating gif ── */
+    .about-section {
+      overflow: hidden;
+    }
+    .about-section img.float-right {
+      float: right;
+      margin: 0 0 8px 12px;
+      border: 2px solid #cc44ff;
+      image-rendering: pixelated;
+    }
+    .about-section img.float-left {
+      float: left;
+      margin: 0 12px 8px 0;
+      border: 2px solid #cc44ff;
+      image-rendering: pixelated;
+    }
+
+    /* ── heart list ── */
+    .heart-list {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0;
+    }
+    .heart-list li::before {
+      content: '♥ ';
+      color: #ff44cc;
+    }
+    .heart-list li {
+      padding: 2px 0;
+    }
+
+    /* ── stat table ── */
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78em;
+    }
+    .stat-table td {
+      padding: 2px 5px;
+      border-bottom: 1px dotted #4d2070;
+    }
+    .stat-table td:first-child {
+      color: #cc88ff;
+      white-space: nowrap;
+      width: 1%;
+    }
+    .stat-table td:last-child {
+      color: #f0d6ff;
+    }
+
+    /* ── gif row ── */
+    .gif-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      padding: 8px;
+    }
+    .gif-row-item {
+      text-align: center;
+    }
+    .gif-row-item img {
+      display: block;
+      image-rendering: pixelated;
+    }
+    .gif-row-item .caption {
+      font-size: 0.65em;
+      color: #cc88ff;
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    /* ── love reasons ── */
+    .love-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+    }
+    .love-card {
+      border: 1px dashed #8844cc;
+      background: rgba(60, 10, 100, 0.5);
+      padding: 6px 8px;
+      font-size: 0.78em;
+      line-height: 1.5;
+    }
+    .love-card .num {
+      font-family: 'Pixelify Sans', cursive;
+      color: #ff44cc;
+      font-size: 1.3em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* ── plushie highlight ── */
+    .plushie-box {
+      text-align: center;
+      padding: 10px;
+    }
+    .plushie-box img {
+      border: 3px solid #cc44ff;
+      max-width: 100%;
+    }
+    .plushie-note {
+      font-size: 0.72em;
+      color: #cc88ff;
+      font-style: italic;
+      margin-top: 5px;
+    }
+
+    /* ── audio player note ── */
+    .audio-note {
+      text-align: center;
+      font-size: 0.72em;
+      color: #aa66dd;
+      padding: 4px 0 8px;
+    }
+    .audio-note a {
+      color: #ff88ff;
+    }
+
+    /* ── back link ── */
+    .back-row {
+      text-align: center;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #4d2070;
+    }
+    .back-row a {
+      font-family: 'Pixelify Sans', cursive;
+      color: #ff88ff;
+      text-decoration: none;
+      font-size: 0.85em;
+      border: 1px solid #cc44ff;
+      padding: 3px 10px;
+      background: #2d0f5c;
+    }
+    .back-row a:hover {
+      background: #3d1060;
+      color: #ffffff;
+    }
+
+    /* ── visitor count style ── */
+    .visitor-count {
+      text-align: center;
+      font-size: 0.7em;
+      color: #8855bb;
+      margin-top: 6px;
+    }
+
+    /* ── divider ── */
+    .shrine-hr {
+      border: none;
+      border-top: 2px dashed #4d2070;
+      margin: 4px 0;
+    }
+
+    p { margin: 5px 0; }
+
+    a { color: #ff88ff; cursor: url("teto!/cursor/Link Select 1 (original filename was πâåπâêπâ¬πâ│πé»).ani"), pointer; }
+    a:visited { color: #cc66ff; }
+    button { cursor: url("teto!/cursor/Normal Select (original filename was πâåπâêΘÇÜσ╕╕).ani"), auto; }
+  </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-bar">
-    <a href="index.html" class="site-logo">lexi<span class="at">@home</span></a>
-    <span class="header-deco" aria-hidden="true">✦ ✧ ✦</span>
-  </div>
-  <div class="header-nav-row">
-    <nav class="site-nav" aria-label="main navigation">
-      <a href="about.html">about</a>
-      <a href="art.html">art</a>
-      <a href="contact.html">contact</a>
-      <a href="white_noise.html">white noise</a>
-      <a href="paintings.html">paintings</a>
-      <a href="projects.html">projects</a>
-      <a href="quotes.html">quotes</a>
-      <a href="media.html">media</a>
-    </nav>
-  </div>
-</header>
+<!-- autoplay BGM -->
+<audio autoplay loop>
+  <source src="teto!/Machine Love Extended Medley.mp3" type="audio/mpeg">
+</audio>
 
-<main class="page-content">
-  <h1>teto shrine</h1>
-  <p class="stub-message">under construction</p>
-</main>
+<div id="page-wrap">
 
-<div class="page-deco" aria-hidden="true">
-  <img src="img/pixel-cliff-transparent.png" alt="">
-</div>
+  <!-- ── BANNER ── -->
+  <div class="shrine-banner">
+    <div class="stars-row">★ ☆ ★ ☆ ★ ☆ ★ ☆ ★ ☆ ★</div>
+    <h1>✦ KASANE TETO SHRINE ✦</h1>
+    <p class="sub">a fan shrine by lexi &nbsp;·&nbsp; <span class="blink">♥ TETO FOREVER ♥</span></p>
+    <div class="stars-row">★ ☆ ★ ☆ ★ ☆ ★ ☆ ★ ☆ ★</div>
+  </div>
+
+  <!-- ── MARQUEE ── -->
+  <div class="teto-marquee" aria-hidden="true">
+    <span class="teto-marquee-inner">
+      ★ kasane teto ★ chimera utauloid ★ drill twintails ★ baguette enthusiast ★ loves sweets ★ machine love ★ 31.1 cm drills ★ teto is real ★ kasane teto ★ chimera utauloid ★ drill twintails ★ baguette enthusiast ★ loves sweets ★ machine love ★ 31.1 cm drills ★ teto is real ★
+    </span>
+  </div>
+
+  <!-- ── MAIN LAYOUT ── -->
+  <div class="two-col">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- sidebar gif: TV teto -->
+      <div class="shrine-box">
+        <div class="box-title">★ teto.gif ★</div>
+        <div class="gif-center">
+          <img src="teto!/kasane-teto-teto.gif" alt="chibi teto in a tv" width="140">
+          <p class="gif-caption">she lives in your TV now</p>
+        </div>
+      </div>
+
+      <!-- teto stats -->
+      <div class="shrine-box">
+        <div class="box-title">✦ teto stats</div>
+        <div class="box-body">
+          <table class="stat-table">
+            <tr><td>name</td><td>Kasane Teto</td></tr>
+            <tr><td>type</td><td>chimera utau</td></tr>
+            <tr><td>hair</td><td>twin drills</td></tr>
+            <tr><td>height</td><td>159 cm</td></tr>
+            <tr><td>drills</td><td>31.1 cm each</td></tr>
+            <tr><td>loves</td><td>baguettes ♥</td></tr>
+            <tr><td>hates</td><td>being called fake</td></tr>
+            <tr><td>debut</td><td>april 1st, 2008</td></tr>
+            <tr><td>status</td><td>REAL AND TRUE</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- running teto -->
+      <div class="shrine-box">
+        <div class="box-title">she is running</div>
+        <div class="gif-center">
+          <img src="teto!/teto-teto-kasane.gif" alt="chibi teto running" width="100">
+          <p class="gif-caption">where is she going!! teto!!</p>
+        </div>
+      </div>
+
+      <!-- pear sprite -->
+      <div class="shrine-box">
+        <div class="box-title">🍐 pearto teto</div>
+        <div class="gif-center">
+          <img src="teto!/pearto-pear-teto.gif" alt="tiny pixel pear with teto face" width="60">
+          <p class="gif-caption">tiny pear teto pixel</p>
+          <br>
+          <img src="teto!/pearto-teto.gif" alt="big pear with teto face" width="110">
+          <p class="gif-caption">she is a pear now</p>
+        </div>
+      </div>
+
+      <div class="visitor-count">
+        🌟 visitors: lots 🌟<br>
+        <span style="font-size:0.8em;">best viewed in your heart</span>
+      </div>
+
+    </div><!-- /sidebar -->
+
+    <!-- MAIN COL -->
+    <div class="main-col">
+
+      <!-- about teto -->
+      <div class="shrine-box">
+        <div class="box-title">✦ about kasane teto</div>
+        <div class="box-body about-section">
+          <img class="float-right" src="teto!/teto-kasane.gif" alt="teto with bellhop hat" width="110">
+          <p>
+            kasane teto is a <strong style="color:#ff88ff">chimera utauloid</strong> who started as an april fool's joke in 2008.
+            she was created as a fake vocaloid to trick people — but the joke was on everyone because
+            she became completely <strong style="color:#ff88ff">real and beloved</strong> to thousands of fans!!
+          </p>
+          <p>
+            teto was originally designed by <strong style="color:#ff88ff">nui</strong>, and her voice was later
+            developed as an actual UTAU voicebank. she has since gotten an official cryptonloid adjacent
+            status and even a <strong style="color:#ff88ff">vocaloid6</strong> voice!!
+          </p>
+          <p>
+            she's known for her signature <strong style="color:#ff88ff">drill twintails</strong>, her pink-red color
+            scheme, her love of <strong style="color:#ff88ff">baguettes</strong>, and being absolutely irresistible
+            to anyone who encounters her music.
+          </p>
+          <div class="shrine-hr"></div>
+          <p style="color:#ff88ff; font-size:0.9em; text-align:center;">
+            ♥ she is a chimera. she is real. she is teto. ♥
+          </p>
+        </div>
+      </div>
+
+      <!-- why i love teto -->
+      <div class="shrine-box">
+        <div class="box-title">♥ why i love teto (by lexi)</div>
+        <div class="love-grid">
+          <div class="love-card">
+            <span class="num">01.</span>
+            she started as a <em>joke</em> and became genuinely iconic. that's such a good arc.
+            the april fool who became beloved forever.
+          </div>
+          <div class="love-card">
+            <span class="num">02.</span>
+            drill twintails. the drills. have you SEEN the drills.
+            31.1 cm of perfect spiral perfection on each side.
+          </div>
+          <div class="love-card">
+            <span class="num">03.</span>
+            machine love is one of the best songs and hearing it makes me feel things
+            i cannot explain with words alone.
+          </div>
+          <div class="love-card">
+            <span class="num">04.</span>
+            she loves baguettes. i don't know why. nobody knows why.
+            this is correct and good. i respect it.
+          </div>
+          <div class="love-card">
+            <span class="num">05.</span>
+            teto fans are THE most dedicated. the fanart, the covers, the
+            lore. teto inspires people to make beautiful things.
+          </div>
+          <div class="love-card">
+            <span class="num">06.</span>
+            something about a chimera who just wants to sing and be loved
+            really gets me. she's so earnest!! let her sing!!
+          </div>
+        </div>
+      </div>
+
+      <!-- school uniform sketch -->
+      <div class="shrine-box">
+        <div class="box-title">✦ fan art i love</div>
+        <div class="gif-center" style="padding: 10px;">
+          <img src="teto!/kasane-teto-teto-kasane.gif" alt="teto in school uniform sketch" style="max-width:100%; image-rendering:pixelated; border: 2px solid #cc44ff;">
+          <p class="gif-caption" style="font-size:0.75em;">teto in school uniform — she would absolutely be the weird girl in class. i love her</p>
+        </div>
+      </div>
+
+      <!-- plushie -->
+      <div class="shrine-box">
+        <div class="box-title">🧸 real teto sighting</div>
+        <div class="plushie-box">
+          <img src="teto!/teto-kasane (1).gif" alt="teto plushie on a table">
+          <p class="plushie-note">
+            documented evidence that teto exists in physical reality.<br>
+            she is here. she is watching. she is <span class="blink">REAL</span>.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /main-col -->
+
+  </div><!-- /two-col -->
+
+  <!-- ── BGM NOTE ── -->
+  <div class="shrine-box" style="margin-bottom:12px;">
+    <div class="box-title">♪ now playing</div>
+    <div class="box-body" style="text-align:center; padding: 10px;">
+      <p style="color:#ff88ff; font-size:0.9em; margin:0;">
+        ♪ Machine Love Extended Medley ♪
+      </p>
+      <p style="font-size:0.72em; color:#aa66dd; margin: 5px 0 0;">
+        if the music didn't autoplay, your browser blocked it — click somewhere on the page first and refresh!
+      </p>
+    </div>
+  </div>
+
+  <!-- ── BACK ── -->
+  <div class="back-row">
+    <a href="index.html">← back to lexi's site</a>
+  </div>
+
+  <p style="text-align:center; font-size:0.65em; color:#4d2070; margin-top:14px;">
+    this shrine was made with ♥ by lexi · kasane teto belongs to her fans forever · all gifs sourced from the internet
+  </p>
+
+</div><!-- /page-wrap -->
 
 </body>
 </html>
