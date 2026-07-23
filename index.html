@@ -8,107 +8,144 @@
 </head>
 <body>
 
-<!-- cliff sits fixed behind everything on this page -->
-<img class="page-cliff"
+<!-- scrolling ticker -->
+<div class="marquee-bar" aria-hidden="true">
+  <div class="marquee-inner">
+    ★&nbsp; welcome to lexi's corner &nbsp;✦&nbsp; phd student &nbsp;·&nbsp; coder &nbsp;·&nbsp; painter &nbsp;·&nbsp; cat person &nbsp;·&nbsp; furb enthusiast &nbsp;·&nbsp; ebike rider &nbsp;✦&nbsp; est. 2025 &nbsp;★&nbsp; welcome to lexi's corner &nbsp;✦&nbsp; phd student &nbsp;·&nbsp; coder &nbsp;·&nbsp; painter &nbsp;·&nbsp; cat person &nbsp;·&nbsp; furb enthusiast &nbsp;·&nbsp; ebike rider &nbsp;✦&nbsp; est. 2025 &nbsp;
+  </div>
+</div>
+
+<!-- cliff sits fixed behind everything -->
+<img id="pixelCliff"
      src="site sources/pixel-cliff-transparent.png"
      alt="" aria-hidden="true" draggable="false">
 
 <main class="home">
 
-  <!-- ── opening viewport ── -->
+  <!-- ── hero viewport ── -->
   <div class="home-hero">
 
-    <!-- faint cat outline in background -->
-    <svg class="cat-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"
-         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M 1180 -10 C 1250 60, 1320 80, 1370 180"/>
-      <path d="M 820 310 C 870 240, 1010 230, 1110 300 C 1210 370, 1200 500, 1100 545
-               C 1000 590, 870 560, 820 490 C 775 425, 770 370, 820 310 Z"/>
-      <path d="M 1100 545 C 1160 570, 1200 590, 1210 640 C 1220 680, 1180 710, 1130 700"/>
-      <ellipse cx="855" cy="575" rx="72" ry="44"/>
-      <ellipse cx="1010" cy="600" rx="70" ry="42"/>
-      <path d="M 820 310 C 790 270, 760 255, 740 280 C 720 305, 740 340, 775 350"/>
-      <path d="M 760 258 L 738 230 L 768 248"/>
-    </svg>
+    <!-- twinkling star decorations -->
+    <div class="deco-stars" aria-hidden="true">
+      <span class="deco-s" style="--x:7%;--y:11%;--sz:18px;--d:3.5s;--dl:0s">✦</span>
+      <span class="deco-s" style="--x:13%;--y:28%;--sz:10px;--d:2.5s;--dl:0.7s;--sc:var(--star-2)">✧</span>
+      <span class="deco-s" style="--x:5%;--y:47%;--sz:14px;--d:4s;--dl:1.2s">★</span>
+      <span class="deco-s" style="--x:21%;--y:7%;--sz:8px;--d:3s;--dl:0.3s;--sc:var(--star-2)">♡</span>
+      <span class="deco-s" style="--x:28%;--y:60%;--sz:11px;--d:3.2s;--dl:1.8s">✦</span>
+      <span class="deco-s" style="--x:17%;--y:72%;--sz:9px;--d:2.8s;--dl:0.9s;--sc:var(--star-2)">✧</span>
+      <span class="deco-s" style="--x:86%;--y:9%;--sz:16px;--d:2.8s;--dl:0.5s;--sc:var(--star-2)">✦</span>
+      <span class="deco-s" style="--x:93%;--y:30%;--sz:10px;--d:3.5s;--dl:1s">✧</span>
+      <span class="deco-s" style="--x:77%;--y:17%;--sz:8px;--d:2.5s;--dl:1.5s;--sc:var(--star-2)">♡</span>
+      <span class="deco-s" style="--x:72%;--y:48%;--sz:14px;--d:4s;--dl:0.2s">★</span>
+      <span class="deco-s" style="--x:89%;--y:57%;--sz:11px;--d:3s;--dl:0.8s">✦</span>
+      <span class="deco-s" style="--x:82%;--y:72%;--sz:9px;--d:3.8s;--dl:2s;--sc:var(--star-2)">✧</span>
+      <span class="deco-s" style="--x:54%;--y:13%;--sz:10px;--d:2.7s;--dl:0.6s;--sc:var(--star-2)">♡</span>
+      <span class="deco-s" style="--x:45%;--y:80%;--sz:12px;--d:3.3s;--dl:1.4s">✦</span>
+      <span class="deco-s" style="--x:63%;--y:75%;--sz:8px;--d:2.6s;--dl:0.4s;--sc:var(--star-2)">✧</span>
+    </div>
 
-    <nav class="home-nav site-nav">
-      <a href="about.html">about</a>
-      <a href="art.html">art</a>
-      <a href="contact.html">contact</a>
-      <a href="paintings.html">paintings</a>
-      <a href="projects.html">projects</a>
-      <a href="quotes.html">quotes</a>
-    </nav>
+    <!-- page title -->
+    <h1 class="home-title" aria-label="lexi">
+      <span class="td" aria-hidden="true">✦</span>lexi<span class="td" aria-hidden="true">✦</span>
+    </h1>
 
-    <div class="profile-card">
-      <div class="card-titlebar">
-        <div class="card-dots"><span></span><span></span><span></span></div>
-        <span class="card-title">lexi@home ~</span>
+    <!-- profile card as pixel window -->
+    <div class="profile-window window" role="region" aria-label="about lexi">
+      <div class="win-bar">
+        <div class="win-dots" aria-hidden="true">
+          <span class="win-dot r"></span>
+          <span class="win-dot y"></span>
+          <span class="win-dot g"></span>
+        </div>
+        <span class="win-label">lexi.exe</span>
       </div>
-      <div class="card-body">
-        <div class="profile-avatar">
-          <!-- replace <span> with <img src="photo.jpg" alt="lexi"> when ready -->
+      <div class="win-body">
+        <div class="profile-avatar" aria-hidden="true">
+          <!-- swap for <img src="photo.png" alt="lexi"> when ready -->
           <span>✦</span>
         </div>
         <div class="profile-info">
-          <p class="line-user"><span class="prompt">lexi@home</span><span class="cursor"></span></p>
-          <p>age: 22</p>
-          <p>tags: nerd, coder</p>
-          <p class="line-status">status: <span class="val">coding</span></p>
+          <p class="name-line">lexi<span class="cursor" aria-hidden="true"></span></p>
+          <p>age&nbsp;&nbsp;: 22</p>
+          <p>status: <span class="status-val">coding</span></p>
+          <p>loc&nbsp;&nbsp;: the woods</p>
+          <p>tags&nbsp;: nerd · coder</p>
         </div>
       </div>
     </div>
 
-    <a class="home-quotes-link" href="quotes.html">quotes</a>
-
-    <nav class="home-nav-bottom site-nav">
+    <!-- navigation -->
+    <nav class="home-nav" aria-label="main navigation">
       <a href="about.html">about</a>
       <a href="art.html">art</a>
-      <a href="contact.html">contact</a>
       <a href="paintings.html">paintings</a>
       <a href="projects.html">projects</a>
+      <a href="media.html">media</a>
       <a href="quotes.html">quotes</a>
+      <a href="contact.html">contact</a>
     </nav>
 
-  </div>
+  </div><!-- /home-hero -->
 
-  <!-- ── below-fold: meow + buttons ── -->
+  <!-- ── below fold ── -->
   <div class="home-body">
 
-    <div class="meow-row">
-      <div class="meow-input-widget">
-        <input id="meow-input" type="text" placeholder="say something...">
-        <div class="meow-btn-row">
-          <button id="meow-btn">meow</button>
-          <span class="meow-btn-count"><span id="count-meow">0</span> meows</span>
+    <!-- meow counter -->
+    <div class="window meow-window" role="region" aria-label="meow counter">
+      <div class="win-bar">
+        <div class="win-dots" aria-hidden="true">
+          <span class="win-dot r"></span>
+          <span class="win-dot y"></span>
+          <span class="win-dot g"></span>
         </div>
+        <span class="win-label">meow.exe</span>
       </div>
-      <div class="meow-counter-widget">
-        <div class="meow-counts">
-          Today's count&nbsp;:&nbsp;<strong id="count-today">0</strong><br>
-          Total count&nbsp;:&nbsp;<strong id="count-total">0</strong>
+      <div class="win-body">
+        <div class="meow-input-group">
+          <input id="meow-input" type="text" placeholder="say something...">
+          <div class="meow-btn-row">
+            <button id="meow-btn" class="px-btn">meow</button>
+            <span class="meow-count-text"><span id="count-meow">0</span> meows</span>
+          </div>
         </div>
-        <div class="meow-adj-buttons">
-          <button id="minus-btn">−1</button>
-          <button id="plus-btn">+1</button>
+        <div class="meow-counter-side">
+          <div class="meow-counts">
+            today&nbsp;&nbsp;: <strong id="count-today">0</strong><br>
+            total&nbsp;&nbsp;: <strong id="count-total">0</strong>
+          </div>
+          <div class="meow-adj">
+            <button id="minus-btn" class="px-btn">−1</button>
+            <button id="plus-btn"  class="px-btn">+1</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="buttons-container">
-      <h3>88×31 buttons</h3>
-      <div class="buttons-grid">
-        <!-- paste 88×31 button links here:
-        <a class="btn-88x31" href="https://example.com" target="_blank">
-          <img src="img/button.gif" alt="example">
-        </a>
-        -->
+    <!-- 88×31 buttons -->
+    <div class="window buttons-window" role="region" aria-label="button shrine">
+      <div class="win-bar">
+        <div class="win-dots" aria-hidden="true">
+          <span class="win-dot r"></span>
+          <span class="win-dot y"></span>
+          <span class="win-dot g"></span>
+        </div>
+        <span class="win-label">88×31 buttons</span>
+      </div>
+      <div class="win-body">
+        <h3>button shrine</h3>
+        <div class="buttons-grid">
+          <!-- paste 88×31 button links here:
+          <a class="btn-88x31" href="https://example.com" target="_blank" rel="noopener">
+            <img src="img/button.gif" alt="example">
+          </a>
+          -->
+        </div>
       </div>
     </div>
 
-    <p class="copyright">Copyright meowwww</p>
+    <p class="copyright">✦ copyright lexi ✦</p>
 
-  </div>
+  </div><!-- /home-body -->
 
 </main>
 
