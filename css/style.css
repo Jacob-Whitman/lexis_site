@@ -238,13 +238,6 @@ a:hover { text-decoration: underline; }
   z-index: 2;
   text-shadow: 3px 3px 0 var(--shadow);
 }
-.home-title .td {
-  color: var(--pink);
-  font-size: 0.6em;
-  vertical-align: middle;
-  display: inline-block;
-  margin: 0 6px;
-}
 
 /* profile window */
 .profile-window {
@@ -386,9 +379,9 @@ a:hover { text-decoration: underline; }
 .meow-adj { display: flex; gap: 0.4em; justify-content: flex-end; }
 .meow-adj .px-btn { width: 2.8em; padding: 0.35em 0; text-align: center; }
 
-/* buttons window */
-.buttons-window .win-body { padding: 1.25em 1.5em; }
-.buttons-window h3 {
+/* buttons section — flat, no window chrome */
+.buttons-section { padding: 0 2px; }
+.buttons-label {
   font-family: var(--pix);
   font-size: clamp(8px, 0.6rem, 12px);
   color: var(--muted);
@@ -406,9 +399,8 @@ a:hover { text-decoration: underline; }
 
 .copyright {
   font-family: var(--pix);
-  font-size: 8px;
+  font-size: clamp(8px, 0.6rem, 11px);
   color: var(--light);
-  text-align: center;
   letter-spacing: 0.5px;
 }
 
@@ -476,28 +468,18 @@ a:hover { text-decoration: underline; }
   margin-bottom: 1.5rem;
   letter-spacing: 2px;
   text-shadow: 2px 2px 0 var(--shadow);
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-}
-.page-content h1::before {
-  content: '✦';
-  color: var(--pink);
-  font-size: 0.65em;
+  border-left: 4px solid var(--pink);
+  padding-left: 0.5em;
 }
 
 .section-heading {
   font-family: var(--pix);
   font-size: clamp(11px, 0.85rem, 16px);
-  color: var(--bar-a);
+  color: var(--muted);
   margin-top: 2.5rem;
   margin-bottom: 0.9em;
   letter-spacing: 1px;
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
 }
-.section-heading::before { content: '♡'; color: var(--pink); }
 
 /* cliff deco, subpages */
 .page-deco {
@@ -553,7 +535,7 @@ a:hover { text-decoration: underline; }
   padding: 2px 0;
   break-inside: avoid;
 }
-.ear-list li::before { content: '✧ '; color: var(--pink); }
+.ear-list li::before { content: '– '; color: var(--light); }
 
 /* ══════════════════════════════════════════════════
    ART
@@ -578,7 +560,6 @@ a:hover { text-decoration: underline; }
   border-top: 2px solid var(--border);
   letter-spacing: 0.5px;
 }
-.art-piece figcaption::before { content: '✦ '; color: var(--pink); }
 
 /* ══════════════════════════════════════════════════
    CONTACT
@@ -630,7 +611,6 @@ a:hover { text-decoration: underline; }
   letter-spacing: 0.5px;
   margin-bottom: 0.45em;
 }
-.quote-source::before { content: '✦ '; color: var(--pink); }
 
 .thought-date {
   display: block;
