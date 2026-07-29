@@ -565,10 +565,21 @@ a:hover { text-decoration: underline; }
 /* ══════════════════════════════════════════════════
    ART
 ══════════════════════════════════════════════════ */
+.art-section-label {
+  font-family: var(--pix);
+  font-size: clamp(10px, 0.75rem, 13px);
+  color: var(--accent);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 4px;
+  margin: 1.4em 0 0.6em;
+  text-transform: lowercase;
+  font-weight: normal;
+}
 .art-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 16px;
+  margin-bottom: 1em;
 }
 .art-piece {
   overflow: hidden;

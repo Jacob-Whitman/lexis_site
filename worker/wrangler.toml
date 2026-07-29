@@ -1,0 +1,7 @@
+name = "lexi-meow-counter"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+[[kv_namespaces]]
+binding = "MEOW_KV"
+id = "def35891158b444d8bd139fb83409561"

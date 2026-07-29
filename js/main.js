@@ -1,37 +1,8 @@
-/* meow counter — persists via localStorage */
+/* meow counter — shared across all visitors via Cloudflare Worker */
 
-const TOTAL_KEY = 'lexi_meow_total';
-const TODAY_KEY = 'lexi_meow_today';
-const DATE_KEY  = 'lexi_meow_date';
-const MEOW_KEY  = 'lexi_meow_meows';
+const API = 'https://lexi-meow-counter.jacobwhitmanarts.workers.dev';
 
-function todayStr() {
-  return new Date().toDateString();
-}
-
-function loadCounts() {
-  const storedDate = localStorage.getItem(DATE_KEY);
-  let total = parseInt(localStorage.getItem(TOTAL_KEY) || '0', 10);
-  let today = parseInt(localStorage.getItem(TODAY_KEY) || '0', 10);
-  let meows = parseInt(localStorage.getItem(MEOW_KEY)  || '0', 10);
-
-  if (storedDate !== todayStr()) {
-    today = 0;
-    localStorage.setItem(TODAY_KEY, '0');
-    localStorage.setItem(DATE_KEY, todayStr());
-  }
-
-  return { total, today, meows };
-}
-
-function saveCounts(total, today, meows) {
-  localStorage.setItem(TOTAL_KEY, String(total));
-  localStorage.setItem(TODAY_KEY, String(today));
-  localStorage.setItem(DATE_KEY, todayStr());
-  localStorage.setItem(MEOW_KEY,  String(meows));
-}
-
-function updateDisplay(total, today, meows) {
+function updateDisplay({ total, today, meows }) {
   const todayEl = document.getElementById('count-today');
   const totalEl = document.getElementById('count-total');
   const meowEl  = document.getElementById('count-meow');
@@ -40,41 +11,55 @@ function updateDisplay(total, today, meows) {
   if (meowEl)  meowEl.textContent  = meows;
 }
 
-function init() {
+async function init() {
   const meowBtn   = document.getElementById('meow-btn');
+  if (!meowBtn) return; // not on home page
+
   const minusBtn  = document.getElementById('minus-btn');
   const plusBtn   = document.getElementById('plus-btn');
   const meowInput = document.getElementById('meow-input');
 
-  if (!meowBtn) return; // not on home page
+  // Load initial counts
+  try {
+    const res = await fetch(API);
+    const counts = await res.json();
+    updateDisplay(counts);
+  } catch (e) {
+    console.warn('meow counter unavailable', e);
+  }
 
-  let { total, today, meows } = loadCounts();
-  updateDisplay(total, today, meows);
-
-  meowBtn.addEventListener('click', () => {
-    meows += 1;
-    saveCounts(total, today, meows);
-    updateDisplay(total, today, meows);
-
+  meowBtn.addEventListener('click', async () => {
     if (meowInput) {
       const prev = meowInput.placeholder;
       meowInput.placeholder = 'meow!';
       setTimeout(() => { meowInput.placeholder = prev; }, 600);
     }
+    try {
+      const res = await fetch(API + '/meow', { method: 'POST' });
+      updateDisplay(await res.json());
+    } catch (e) { console.warn('meow failed', e); }
   });
 
-  minusBtn.addEventListener('click', () => {
-    total -= 1;
-    today -= 1;
-    saveCounts(total, today, meows);
-    updateDisplay(total, today, meows);
+  minusBtn.addEventListener('click', async () => {
+    try {
+      const res = await fetch(API + '/adjust', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ delta: -1 }),
+      });
+      updateDisplay(await res.json());
+    } catch (e) { console.warn('adjust failed', e); }
   });
 
-  plusBtn.addEventListener('click', () => {
-    total += 1;
-    today += 1;
-    saveCounts(total, today, meows);
-    updateDisplay(total, today, meows);
+  plusBtn.addEventListener('click', async () => {
+    try {
+      const res = await fetch(API + '/adjust', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ delta: 1 }),
+      });
+      updateDisplay(await res.json());
+    } catch (e) { console.warn('adjust failed', e); }
   });
 }
 
