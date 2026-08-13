@@ -391,11 +391,17 @@ a:hover { text-decoration: underline; }
 .buttons-grid { display: flex; flex-wrap: wrap; gap: 4px; }
 .btn-88x31 {
   display: inline-block;
+  position: relative;
   width: 88px; height: 31px;
   border: 1px solid var(--border);
   overflow: hidden;
 }
 .btn-88x31 img { width: 100%; height: 100%; display: block; }
+
+/* hover-to-animate button: static png shown by default, gif crossfades in on hover */
+.btn-hover-swap img { position: absolute; top: 0; left: 0; }
+.btn-hover-swap .btn-animated { opacity: 0; transition: opacity 0.15s ease; }
+.btn-hover-swap:hover .btn-animated { opacity: 1; }
 
 .bottom-bar {
   display: flex;
