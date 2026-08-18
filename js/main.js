@@ -11,7 +11,32 @@ function updateDisplay({ total, today, meows }) {
   if (meowEl)  meowEl.textContent  = meows;
 }
 
+function initCopyButtons() {
+  document.querySelectorAll('.code-textarea').forEach((el) => {
+    el.addEventListener('click', () => el.select());
+  });
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const snippet = btn.previousElementSibling;
+      if (!snippet) return;
+      try {
+        await navigator.clipboard.writeText(snippet.value);
+      } catch (e) {
+        snippet.select();
+        snippet.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+      }
+      const prevLabel = btn.textContent;
+      btn.textContent = 'copied!';
+      setTimeout(() => { btn.textContent = prevLabel; }, 1500);
+    });
+  });
+}
+
 async function init() {
+  initCopyButtons();
+
   const meowBtn   = document.getElementById('meow-btn');
   if (!meowBtn) return; // not on home page
 
