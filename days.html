@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>days — lexi</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-bar">
+    <a href="/" class="site-logo">lexi<span class="at">@home</span></a>
+    <span class="header-deco" aria-hidden="true">✦ ✧ ✦</span>
+  </div>
+  <div class="header-nav-row">
+    <nav class="site-nav" aria-label="main navigation">
+      <a href="/about">about</a>
+      <a href="/art">art</a>
+      <a href="/contact">contact</a>
+      <a href="/projects">projects</a>
+      <a href="/quotes">quotes</a>
+      <a href="/media">media</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-content">
+  <h1>counting the days</h1>
+  <div class="days-grid">
+
+    <div class="window days-window" role="region" aria-label="O day counter">
+      <div class="win-bar">
+        <div class="win-dots" aria-hidden="true">
+          <span class="win-dot r"></span>
+          <span class="win-dot y"></span>
+          <span class="win-dot g"></span>
+        </div>
+        <span class="win-label">days.exe</span>
+      </div>
+      <div class="win-body">
+        <span class="days-count" data-since="2022-05-30">?</span>
+        <span class="days-label">O</span>
+      </div>
+    </div>
+
+    <div class="window days-window" role="region" aria-label="J day counter">
+      <div class="win-bar">
+        <div class="win-dots" aria-hidden="true">
+          <span class="win-dot r"></span>
+          <span class="win-dot y"></span>
+          <span class="win-dot g"></span>
+        </div>
+        <span class="win-label">days.exe</span>
+      </div>
+      <div class="win-body">
+        <span class="days-count" data-since="2023-06-17">?</span>
+        <span class="days-label">J</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div class="page-deco" aria-hidden="true">
+  <img src="img/pixel-cliff-transparent.png" alt="">
+</div>
+
+<script>
+  document.querySelectorAll('.days-count').forEach(function (el) {
+    var parts = el.dataset.since.split('-');
+    var since = new Date(parts[0], parts[1] - 1, parts[2]);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((today - since) / 86400000);
+    el.textContent = days.toLocaleString();
+  });
+</script>
+
+</body>
+</html>

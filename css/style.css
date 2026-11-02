@@ -742,6 +742,39 @@ a:hover { text-decoration: underline; }
 .stub-message::after  { content: ' )'; color: var(--pink); }
 
 /* ══════════════════════════════════════════════════
+   DAYS COUNTERS
+══════════════════════════════════════════════════ */
+.days-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.days-window { min-width: 240px; }
+
+.days-window .win-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4em;
+  padding: 1.25em 1.75em;
+}
+
+.days-count {
+  font-family: var(--pix);
+  font-size: clamp(24px, 2.4rem, 44px);
+  color: var(--pink);
+}
+
+.days-label {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════════════ */
 @media (max-width: 800px) {
