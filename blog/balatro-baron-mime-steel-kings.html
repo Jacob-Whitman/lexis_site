@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>balatro: the baron mime steel king build — lexi</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-bar">
+    <a href="/" class="site-logo">lexi<span class="at">@home</span></a>
+    <span class="header-deco" aria-hidden="true">✦ ✧ ✦</span>
+  </div>
+  <div class="header-nav-row">
+    <nav class="site-nav" aria-label="main navigation">
+      <a href="/about">about</a>
+      <a href="/art">art</a>
+      <a href="/contact">contact</a>
+      <a href="https://chess.lexi.wiki">chess</a>
+      <a href="/projects">projects</a>
+      <a href="/quotes">quotes</a>
+      <a href="/media">media</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-content wide">
+  <a href="/blog" class="back-link">back to blog</a>
+
+  <h1>balatro: the baron mime steel king build</h1>
+  <p class="post-meta">
+    <span>2026-11-24</span>
+    <span>·</span>
+    <span>4 min read</span>
+    <span>·</span>
+    <span class="post-tags">#balatro #maths</span>
+  </p>
+
+  <article class="blog-post">
+
+    <p>so im thinking balatro: $X$ barons, $Y$ mimes, $Z$ red seal steel kings, played as high card. the whole build collapses into</p>
+
+    $$\text{Mult factor} = 1.5^{Z(1+X)(2+Y)}$$
+
+    <p>with exponent per king = $(1+X)(2+Y)$:</p>
+    <ul>
+      <li>$1+X$
+        <ul>
+          <li>1 from the steel enhancement effect</li>
+          <li>$X$ barons that all care about kings held in hand</li>
+        </ul>
+      </li>
+      <li>$2+Y$
+        <ul>
+          <li>1 "base" trigger of the held effect</li>
+          <li>+1 from the red seal retriggering the card once</li>
+          <li>+$Y$ from the $Y$ mimes that retrigger all held in hand effects</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3 class="post-section">the base hand</h3>
+
+    <p>a high card gives (5 chips + chips per card + 10(high card level) &minus; 5) chips and (1 &times; (high card level)) mult. playing a plain red seal king adds its 10 chips on top of this.</p>
+
+    <p>written more nicely, the base mult from the hand is</p>
+
+    $$M_{\text{base}}(L) = L$$
+
+    <p>the base chips from the hand</p>
+
+    $$C_{\text{hand}}(L) = 5 + 10(L-1) = 10L - 5$$
+
+    <p>so for a single king high card, total chips are</p>
+
+    $$C_{\text{total chips}}(L) = C_{\text{hand}}(L) + 10 = (10L - 5) + 10 = 10L + 5$$
+
+    <h3 class="post-section">the held in hand sequence</h3>
+
+    <p>for each steel king held in hand:</p>
+    <ul>
+      <li>steel gives &times;1.5 mult while held in hand</li>
+      <li>each baron gives &times;1.5 mult for that king held in hand</li>
+    </ul>
+
+    <p>this means one pass of the held in hand sequence for a king multiplies mult by $1.5^{1+X}$. so the number of passes of the sequence for each king is</p>
+
+    $$P = 1 \text{ (initial)} + 1 \text{ (red seal)} + Y \text{ (mimes)} = 2 + Y$$
+
+    <p>hence, per king you get a factor</p>
+
+    $$F_{\text{per king}} = \left(1.5^{1+X}\right)^{2+Y} = 1.5^{(1+X)(2+Y)}$$
+
+    <p>$Z$ such kings in hand, factors multiply, so the total x-mult from the baron mime steel red seal setup is</p>
+
+    $$F_{\text{Xmult}}(X,Y,Z) = 1.5^{Z(1+X)(2+Y)}$$
+
+    <p>which is our original formula. therefore the total mult is</p>
+
+    $$M_{\text{total}}(L,X,Y,Z) = M_{\text{base}}(L) \cdot F_{\text{Xmult}}(X,Y,Z) = L \cdot 1.5^{Z(1+X)(2+Y)}$$
+
+    <p>the total score is chips times mult:</p>
+
+    $$S(L,X,Y,Z) = (10L+5)\,L \cdot 1.5^{Z(1+X)(2+Y)}$$
+
+    <p>with</p>
+    <ul>
+      <li>$L$ is the level high card needs to be at</li>
+      <li>$X$ is number of barons</li>
+      <li>$Y$ is number of mimes</li>
+      <li>$Z$ is number of red seal steel kings held in hand</li>
+    </ul>
+
+    <h3 class="post-section">blinds + hand size</h3>
+
+    <p>every 8 antes we get a really hard boss blind of one of 5 boss blinds:</p>
+    <!-- TODO: put the 5 boss blinds here -->
+
+
+    <p>for antes outside of this we can use the reroll voucher to consistently get serpent to greatly increase our maximum hand size, hence why burglar comes in handy.</p>
+
+    <h3 class="post-section">how many retriggers do we actually need</h3>
+
+    <p>the score is pure exponential in the total exponent $n = Z(1+X)(2+Y)$ — on a log scale it's a straight line, and a target of $T = 2.7\times10^{179}$ pins $n$ at about 1002:</p>
+
+    <img src="/img/blog-balatro-score-curve.png" alt="log-scale line of total score against total exponent n, crossing the dashed 2.7e179 target line at n ≈ 1002">
+
+    <p>graphing out the total number of joker retriggers $(1+X)(2+Y)$ against the number of red seal kings held in hand to achieve 2.7e179: solving the score formula for the exponent gives</p>
+
+    $$(1+X)(2+Y) = \frac{\log_{1.5}\!\left(\dfrac{T}{(10L+5)\,L}\right)}{Z}$$
+
+    <p>with $L = 10$ and $T = 2.7\times10^{179}$ that's roughly $1002 / Z$ — about 1000 at $Z=1$, 500 at $Z=2$, 200 at $Z=5$, 100 at $Z=10$, 50 at $Z=20$. every extra king in hand divides the retrigger requirement, which is the whole argument for hand size.</p>
+
+    <img src="/img/blog-balatro-retriggers.png" alt="curve of required (1+X)(2+Y) against number of red seal kings Z, falling as 1002/Z from 1002 at Z=1 to 50 at Z=20">
+
+    <!-- TODO: make formula for max score with C copy jokers, X kings and Y mimes -->
+    <!-- TODO: graph out hand size relative to retriggers (remember -1 for card played) -->
+
+  </article>
+
+  <a href="/blog" class="back-link" style="margin-top: 2rem;">back to blog</a>
+</main>
+
+<div class="page-deco" aria-hidden="true">
+  <img src="/img/pixel-cliff-transparent.png" alt="">
+</div>
+
+</body>
+</html>
