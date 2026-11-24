@@ -1,0 +1,12 @@
+# Wrangler local cache/state
+.wrangler/
+
+# Personal notes
+TODO.md
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Node (if dependencies get added to the worker)
+node_modules/
